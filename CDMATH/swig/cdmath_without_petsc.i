@@ -53,6 +53,12 @@ def VectorIdiv(self,*args):
 
 #include <sstream>
 
+#if defined(__APPLE__) && PY_VERSION_HEX >= 0x03000000 && !defined(PyInt_AS_LONG)
+// PyInt_AS_LONG is a Python 2 API: MEDCoupling SWIG typemaps no longer alias it
+// to the Python 3 API (MEDCoupling commit 03e1eb5, SWIG >= 4.3)
+#define PyInt_AS_LONG PyLong_AsLong
+#endif
+
 %}
 
 %feature("autodoc", "1");
