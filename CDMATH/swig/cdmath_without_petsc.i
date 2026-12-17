@@ -217,7 +217,7 @@ def VectorIdiv(self,*args):
       if(sz!=2)
          throw std::out_of_range("number of arguments!=2");
       PyObject *pyI(PyTuple_GetItem(args,0)),*pyJ(PyTuple_GetItem(args,1));
-      int i(PyInt_AS_LONG(pyI)),j(PyInt_AS_LONG(pyJ));
+      int i(PyLong_AsLong(pyI)),j(PyLong_AsLong(pyJ));
       const double& tmp=(*self)(i,j);
       return double(tmp);
   }
@@ -228,7 +228,7 @@ def VectorIdiv(self,*args):
     if(sz!=2)
       throw std::out_of_range("number of arguments!=3");
     PyObject *pyI(PyTuple_GetItem(args,0)),*pyJ(PyTuple_GetItem(args,1));
-    int i(PyInt_AS_LONG(pyI)),j(PyInt_AS_LONG(pyJ));
+    int i(PyLong_AsLong(pyI)),j(PyLong_AsLong(pyJ));
     (*self)(i,j)=val;
   }
 
@@ -389,8 +389,8 @@ def VectorIdiv(self,*args):
     int sz=PyTuple_Size(value);
     PyObject *ob1=PyTuple_GetItem(value,0);
     PyObject *ob2=PyTuple_GetItem(value,1);
-    int i=(int)PyInt_AS_LONG(ob1);
-    int j=(int)PyInt_AS_LONG(ob2);
+    int i=(int)PyLong_AsLong(ob1);
+    int j=(int)PyLong_AsLong(ob2);
     const double& tmp=(*self)(i,j);
     return double(tmp);
   }
@@ -411,8 +411,8 @@ def VectorIdiv(self,*args):
     int sz=PyTuple_Size(ob);
     PyObject *ob1=PyTuple_GetItem(ob,0);
     PyObject *ob2=PyTuple_GetItem(ob,1);
-    int i=(int)PyInt_AS_LONG(ob1);
-    int j=(int)PyInt_AS_LONG(ob2);
+    int i=(int)PyLong_AsLong(ob1);
+    int j=(int)PyLong_AsLong(ob2);
     (*self)(i,j)=value;
   }
 
